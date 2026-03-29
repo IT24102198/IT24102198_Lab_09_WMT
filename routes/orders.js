@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const Order = require('../models/Order');
 const MenuItem = require('../models/MenuItem');
 const router = express.Router();
@@ -30,6 +31,13 @@ router.post('/', async (req, res) => {
 
         if (!items || items.length === 0)
             return res.status(400).json({ error: "Items required" });
+
+        if (!mongoose.Types.ObjectId.isValid(student))
+            return res.status(400).json({ error: "Invalid student ID" });
+
+        const hasInvalidItemId = items.some(i => !mongoose.Types.ObjectId.isValid(i.menuItem));
+        if (hasInvalidItemId)
+            return res.status(400).json({ error: "Invalid menu item ID" });
 
         const totalPrice = await calculateTotalPrice(items);
 

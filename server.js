@@ -25,7 +25,7 @@ app.get('/', (req, res) => {
     res.json({ message: "API is running" });
 });
 
-const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/campus-food';
+const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/food';
 
 // DB connection
 mongoose.connect(mongoUri)
