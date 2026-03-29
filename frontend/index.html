@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Food Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">IT24102198 Lab 09</p>
+      <h1>Campus Food Dashboard</h1>
+      <p class="subtitle">Basic frontend connected to your Express + MongoDB API.</p>
+    </div>
+    <div class="api-box">
+      <label for="apiBase">API Base URL</label>
+      <input id="apiBase" type="text" value="http://localhost:3000" />
+      <small>Change if backend runs on a different host or port.</small>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Create Student</h2>
+      <form id="studentForm" class="stack">
+        <input name="name" placeholder="Name" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <input name="faculty" placeholder="Faculty" />
+        <input name="year" type="number" min="1" max="4" placeholder="Year (1-4)" />
+        <button type="submit">Save Student</button>
+      </form>
+      <p id="studentMsg" class="msg"></p>
+    </section>
+
+    <section class="card">
+      <h2>Create Menu Item</h2>
+      <form id="menuForm" class="stack">
+        <input name="name" placeholder="Item Name" required />
+        <input name="price" type="number" step="0.01" min="0" placeholder="Price" required />
+        <input name="category" placeholder="Category" />
+        <label class="row">
+          <input name="isAvailable" type="checkbox" checked />
+          Available
+        </label>
+        <button type="submit">Save Menu Item</button>
+      </form>
+      <p id="menuMsg" class="msg"></p>
+    </section>
+
+    <section class="card card-wide">
+      <div class="row space-between">
+        <h2>Menu Items</h2>
+        <button id="refreshMenu" class="ghost">Refresh</button>
+      </div>
+      <div id="menuList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Create Order</h2>
+      <form id="orderForm" class="stack">
+        <input name="studentId" placeholder="Student ID" required />
+        <input name="menuItemId" placeholder="Menu Item ID" required />
+        <input name="quantity" type="number" min="1" value="1" required />
+        <button type="submit">Place Order</button>
+      </form>
+      <p id="orderMsg" class="msg"></p>
+    </section>
+
+    <section class="card card-wide">
+      <div class="row space-between">
+        <h2>Recent Orders</h2>
+        <button id="refreshOrders" class="ghost">Refresh</button>
+      </div>
+      <div id="ordersList" class="list"></div>
+    </section>
+
+    <section class="card card-wide">
+      <h2>Analytics</h2>
+      <div class="analytics-grid">
+        <div>
+          <h3>Daily Orders</h3>
+          <button id="loadDaily" class="ghost">Load Daily Orders</button>
+          <div id="dailyOrders" class="list compact"></div>
+        </div>
+        <div>
+          <h3>Top Menu Items</h3>
+          <button id="loadTopItems" class="ghost">Load Top Items</button>
+          <div id="topItems" class="list compact"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Run backend with <code>node server.js</code>, then open this page.</small>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
